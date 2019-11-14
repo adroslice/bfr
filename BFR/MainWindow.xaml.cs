@@ -1,14 +1,17 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
 
+using Avalonia.Input;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
+using Avalonia.Interactivity;
 
-using BFR.DataModels;
 using BFR.Helpers;
+using BFR.DataModels;
 
 namespace BFR
 {
@@ -24,11 +27,14 @@ namespace BFR
             Filter();
         }
 
+        public void FilterChangedAny(object sender, KeyEventArgs e) => Filter();
+        public void FilterChangedAny(object sender, RoutedEventArgs e) => Filter();
         public void Filter()
         {
-            Files.ReplaceAll(AllFiles);
-
-            // TODO: Apply filters
+            // Filter all files in the directory for those satisfying the given filters
+            Files.ReplaceAll(AllFiles.Where(x =>
+                (FilterExtension == "" || x.Extension == FilterExtension)
+                && (FilterFullName ? x.FullName : x.Name).RegexContains(FilterRegex ? FilterPattern : Regex.Escape(FilterPattern))));
 
             Preview();
         }
@@ -45,7 +51,7 @@ namespace BFR
             Files.ReplaceAll(new List<FileModel>(Files));
         }
 
-        public MainWindow() =>
+        public MainWindow() => 
             InitializeComponent();
 
         private void InitializeComponent()

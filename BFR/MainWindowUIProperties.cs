@@ -1,6 +1,4 @@
-﻿using System;
-
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Collections;
 using Avalonia.Controls;
 
@@ -16,5 +14,11 @@ namespace BFR
 
         public AvaloniaList<FileModel> AllFiles { get; } = new AvaloniaList<FileModel>();
         public AvaloniaList<FileModel> Files { get; } = new AvaloniaList<FileModel>();
+
+        // Filters
+        public string FilterExtension { get; set; } = "";
+        public string FilterPattern { get; set; } = "";
+        public bool FilterFullName { get; set; } = false;
+        public bool FilterRegex { get; set; } = false;
     }
 }

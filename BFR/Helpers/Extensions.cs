@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.Text.RegularExpressions;
 
 namespace BFR.Helpers
 {
@@ -9,6 +11,20 @@ namespace BFR.Helpers
             list.Clear();
             foreach (var t in replacement)
                 list.Add(t);
+        }
+    }
+
+    public static class StringExtensions
+    {
+        public static string Replace(this string input, string pattern, string replacement, bool useRegex = false, bool useRegexReplace = false) =>
+            Regex.Replace(input,
+                useRegex ? pattern : Regex.Escape(pattern),
+                useRegexReplace ? replacement : replacement.Replace("$", "$$"));
+
+        public static bool RegexContains(this string input, string pattern)
+        {
+            try { return Regex.IsMatch(input, pattern); }
+            catch(Exception) { return false; }
         }
     }
 }
