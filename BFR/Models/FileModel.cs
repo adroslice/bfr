@@ -1,4 +1,4 @@
-﻿namespace BulkFileRenamer.DataModels
+﻿namespace BFR.DataModels
 {
     public class FileModel
     {
