@@ -4,7 +4,6 @@ using System.Linq;
 using Avalonia;
 
 using BFR.DataModels;
-using BFR.Helpers;
 
 namespace BFR.Operations
 {
@@ -16,7 +15,6 @@ namespace BFR.Operations
         public bool IsEnabled { get; set; } = true;
         public abstract string Name { get; }
         public abstract string Description { get; }
-        public abstract OperationType OperationType { get; }
 
         protected abstract void ApplyToInternal(IList<FileModel> files);
         

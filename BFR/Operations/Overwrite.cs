@@ -9,7 +9,6 @@ namespace BFR.Operations
         // Operation Info
         public override string Name => nameof(Overwrite);
         public override string Description => "Overwrites all file names. To produce a valid result this has to be combined with numbering.";
-        public override OperationType OperationType { get; } = OperationType.Make<Overwrite>();
 
         // Operation Parameters
         public string Replacement { get; set; } = "";
