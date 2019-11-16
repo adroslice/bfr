@@ -17,9 +17,7 @@ namespace BFR
 {
     public partial class MainWindow : Window
     {
-        public async Task OpenDirectoryButtonClick() =>
-            OpenDirectory(await new OpenFolderDialog() { Directory = WorkingDirectory }.ShowAsync(this));
-
+        public async Task OpenDirectoryButtonClick() => OpenDirectory(await new OpenFolderDialog() { Directory = WorkingDirectory }.ShowAsync(this));
         public void OpenDirectory(string directory)
         {
             WorkingDirectory = directory;
@@ -51,9 +49,7 @@ namespace BFR
             Files.ReplaceAll(new List<FileModel>(Files));
         }
 
-        public MainWindow() => 
-            InitializeComponent();
-
+        public MainWindow() => InitializeComponent();
         private void InitializeComponent()
         {
             AvaloniaXamlLoader.Load(this);
