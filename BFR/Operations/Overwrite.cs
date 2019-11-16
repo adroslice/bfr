@@ -15,7 +15,7 @@ namespace BFR.Operations
         public string Replacement { get; set; } = "";
         public bool FullName { get; set; } = false;
 
-        protected override void ApplyToInternal(List<FileModel> files)
+        protected override void ApplyToInternal(IList<FileModel> files)
         {
             // Fail conditions: No fail conditions
             // Apply Operation

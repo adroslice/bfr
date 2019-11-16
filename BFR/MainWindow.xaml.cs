@@ -43,7 +43,9 @@ namespace BFR
             foreach (var file in Files)
                 file.Path = file.OldPath;
 
-            // TODO: Apply operations
+            // Apply operations
+            foreach (var operation in Operations)
+                operation.ApplyTo(Files);
 
             // Refresh the file list to guarantee that changes are displayed. TODO: Find a better way to do this.
             Files.ReplaceAll(new List<FileModel>(Files));

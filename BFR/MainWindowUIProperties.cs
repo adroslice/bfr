@@ -3,6 +3,7 @@ using Avalonia.Collections;
 using Avalonia.Controls;
 
 using BFR.DataModels;
+using BFR.Operations;
 
 namespace BFR
 {
@@ -14,6 +15,7 @@ namespace BFR
 
         public AvaloniaList<FileModel> AllFiles { get; } = new AvaloniaList<FileModel>();
         public AvaloniaList<FileModel> Files { get; } = new AvaloniaList<FileModel>();
+        public AvaloniaList<Operation> Operations { get; } = new AvaloniaList<Operation>();
 
         // Filters
         public string FilterExtension { get; set; } = "";
