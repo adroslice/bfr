@@ -1,10 +1,11 @@
-﻿using Avalonia;
+﻿using System.Collections.Generic;
+
+using Avalonia;
 using Avalonia.Collections;
 using Avalonia.Controls;
 
 using BFR.DataModels;
 using BFR.Operations;
-using System.Collections.Generic;
 
 namespace BFR
 {
@@ -22,7 +23,8 @@ namespace BFR
         public int SelectedOperationType { get; set; } = 0;
         public OperationType[] OperationTypes { get; } = new[]
         {
-            OperationType.Make<Overwrite>()
+            OperationType.Make<Overwrite>(),
+            OperationType.Make<Replace>()
         };
 
         public readonly AvaloniaProperty<bool> isCommitButtonEnabled =

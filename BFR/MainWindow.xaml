@@ -6,6 +6,7 @@
         mc:Ignorable="d" MinWidth="720" MinHeight="480"
         x:Class="BFR.MainWindow"
         Title="BFR">
+  
   <Grid RowDefinitions="auto,auto,*" ColumnDefinitions="*,*,*" Classes="StyleBorders">
     <!-- Directory Selection + Filters -->
     <Border Grid.Row="0" Grid.ColumnSpan="3">
@@ -17,13 +18,13 @@
         <!-- Filters -->
         <Grid Grid.Row="1" Grid.ColumnSpan="3" ColumnDefinitions="auto,*,auto,*,auto,auto,auto,auto" IsVisible="{Binding #FilterExpander.IsExpanded}">
           <TextBlock Grid.Column="0" Text="Extension:"/>
-          <TextBox Grid.Column="1" Text="{Binding FilterExtension}" KeyUp="FilterChanged"/>
+          <TextBox Grid.Column="1" Text="{Binding FilterExtension}" PropertyChanged="FilterChanged"/>
           <TextBlock Grid.Column="2" Text="Name:"/>
-          <TextBox Grid.Column="3" Text="{Binding FilterPattern}" KeyUp="FilterChanged"/>
+          <TextBox Grid.Column="3" Text="{Binding FilterPattern}" PropertyChanged="FilterChanged"/>
           <TextBlock Grid.Column="4" Text="Full Name:"/>
-          <CheckBox Grid.Column="5" IsChecked="{Binding FilterFullName}" Click="FilterChanged"/>
+          <CheckBox Grid.Column="5" IsChecked="{Binding FilterFullName}" PropertyChanged="FilterChanged"/>
           <TextBlock Grid.Column="6" Text="Regex:"/>
-          <CheckBox Grid.Column="7" IsChecked="{Binding FilterRegex}" Click="FilterChanged" Margin="4,4,5,4"/>
+          <CheckBox Grid.Column="7" IsChecked="{Binding FilterRegex}" PropertyChanged="FilterChanged" Margin="4,4,5,4"/>
         </Grid>
       </Grid>
     </Border>
@@ -99,6 +100,10 @@
       <Setter Property="Margin" Value="4"/>
       <Setter Property="Grid.Column" Value="1"/>
     </Style>
+    <Style Selector="Grid > NumericUpDown">
+      <Setter Property="Margin" Value="4"/>
+      <Setter Property="Grid.Column" Value="1"/>
+    </Style>
     <Style Selector="Grid > CheckBox">
       <Setter Property="Margin" Value="4"/>
       <Setter Property="Grid.Column" Value="1"/>
@@ -151,12 +156,45 @@
       <Expander Classes="OperationExpander">
         <Grid ColumnDefinitions="auto,*" RowDefinitions="*,*">
           <TextBlock Grid.Row="0" Text="Replacement:"/>
-          <TextBox Grid.Row="0" Text="{Binding Replacement}" KeyUp="PreviewChanged"/>
+          <TextBox Grid.Row="0" Text="{Binding Replacement}" PropertyChanged="PreviewChanged"/>
           <TextBlock Grid.Row="1" Text="Full Name:"/>
-          <CheckBox Grid.Row="1" IsChecked="{Binding FullName}" Click="PreviewChanged"/>
+          <CheckBox Grid.Row="1" IsChecked="{Binding FullName}" PropertyChanged="PreviewChanged"/>
+        </Grid>
+      </Expander>
+    </DataTemplate>
+    <DataTemplate DataType="{x:Type ops:Replace}">
+      <Expander Classes="OperationExpander">
+        <Grid ColumnDefinitions="auto,*" RowDefinitions="auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto">
+          <TextBlock Grid.Row="0" Text="Mode:"/>
+          <ComboBox Grid.Row="0" Items="{Binding Modes}" SelectedItem="{Binding Mode}" PropertyChanged="PreviewChanged">
+            <ComboBox.ItemTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding Name}"/>
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+          <TextBlock Grid.Row="1" Text="Pattern:" IsVisible="{Binding Mode.IsPatternMode}"/>
+          <TextBox Grid.Row="1" Text="{Binding Pattern}" IsVisible="{Binding Mode.IsPatternMode}" PropertyChanged="PreviewChanged"/>
+          <TextBlock Grid.Row="2" Text="Characters:" IsVisible="{Binding Mode.IsCharactersMode}"/>
+          <TextBox Grid.Row="2" Text="{Binding Characters}" IsVisible="{Binding Mode.IsCharactersMode}" PropertyChanged="PreviewChanged"/>
+          <TextBlock Grid.Row="3" Text="From N:" IsVisible="{Binding Mode.IsFromNToNMode}"/>
+          <NumericUpDown Grid.Row="3" Value="{Binding FromN}" IsVisible="{Binding Mode.IsFromNToNMode}" PropertyChanged="PreviewChanged"/>
+          <TextBlock Grid.Row="4" Text="To N:" IsVisible="{Binding Mode.IsFromNToNMode}"/>
+          <NumericUpDown Grid.Row="4" Value="{Binding ToN}" IsVisible="{Binding Mode.IsFromNToNMode}" PropertyChanged="PreviewChanged"/>
+          <TextBlock Grid.Row="5" Text="First N:" IsVisible="{Binding Mode.IsFirstNMode}"/>
+          <NumericUpDown Grid.Row="5" Value="{Binding FirstN}" IsVisible="{Binding Mode.IsFirstNMode}" PropertyChanged="PreviewChanged"/>
+          <TextBlock Grid.Row="6" Text="Last N:" IsVisible="{Binding Mode.IsLastNMode}"/>
+          <NumericUpDown Grid.Row="6" Value="{Binding LastN}" IsVisible="{Binding Mode.IsLastNMode}" PropertyChanged="PreviewChanged"/>
+          <TextBlock Grid.Row="7" Text="Replacement:"/>
+          <TextBox Grid.Row="7" Text="{Binding Replacement}" PropertyChanged="PreviewChanged"/>
+          <TextBlock Grid.Row="8" Text="Regex:" IsVisible="{Binding Mode.IsPatternMode}"/>
+          <CheckBox Grid.Row="8" IsChecked="{Binding UseRegex}" IsVisible="{Binding Mode.IsPatternMode}" PropertyChanged="PreviewChanged"/>
+          <TextBlock Grid.Row="9" Text="Replace Regex:" IsVisible="{Binding Mode.IsPatternMode}"/>
+          <CheckBox Grid.Row="9" IsChecked="{Binding UseRegexReplace}" IsVisible="{Binding Mode.IsPatternMode}" PropertyChanged="PreviewChanged"/>
+          <TextBlock Grid.Row="10" Text="Full Name:"/>
+          <CheckBox Grid.Row="10" IsChecked="{Binding FullName}" PropertyChanged="PreviewChanged"/>
         </Grid>
       </Expander>
     </DataTemplate>
   </Window.DataTemplates>
-
 </Window>

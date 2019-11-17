@@ -5,10 +5,9 @@ using System.Threading.Tasks;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 
-using Avalonia.Input;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
-using Avalonia.Interactivity;
 
 using BFR.Helpers;
 using BFR.DataModels;
@@ -25,22 +24,18 @@ namespace BFR
             Filter();
         }
 
-        public void FilterChanged(object sender, KeyEventArgs e) => Filter();
-        public void FilterChanged(object sender, RoutedEventArgs e) => Filter();
+        public void FilterChanged(object sender, AvaloniaPropertyChangedEventArgs e) => Filter(); // Bind to PropertyChanged
         public void Filter()
         {
             // Filter all files in the directory for those satisfying the given filters
             Files.ReplaceAll(AllFiles.Where(x =>
-                (FilterExtension == "" || x.Extension == FilterExtension)
+                (FilterExtension == "" || x.OldExtension == FilterExtension)
                 && (FilterFullName ? x.OldFullName : x.OldName).RegexContains(FilterRegex ? FilterPattern : Regex.Escape(FilterPattern))));
 
             Preview();
         }
 
-        public void PreviewChanged(object sender, KeyEventArgs e) => Preview();                       // TextBox.KeyUp
-        public void PreviewChanged(object sender, RoutedEventArgs e) => Preview();                    // CheckBox.Click
-        public void PreviewChanged(object sender, SelectionChangedEventArgs e) => Preview();          // ComboBox.SelectionChanged
-        public void PreviewChanged(object sender, NumericUpDownValueChangedEventArgs e) => Preview(); // NumericUpDown.ValueChanged
+        public void PreviewChanged(object sender, AvaloniaPropertyChangedEventArgs e) => Preview(); // Bind to PropertyChanged
         public void Preview()
         {
             // Reset all files to how they currently exist
