@@ -68,8 +68,8 @@
       <!-- Commit and Undo Buttons -->
       <Border Grid.Row="2" Classes="ConnectUp">
         <Grid ColumnDefinitions="*,*">
-          <Button Grid.Column="0" Content="Undo"/>
-          <Button Grid.Column="1" Content="Rename All"/>
+          <Button Grid.Column="0" Content="Undo" Command="{Binding Undo}" IsEnabled="{Binding !!UndoCount}"/>
+          <Button Grid.Column="1" Content="Rename All" Command="{Binding Commit}" IsEnabled="{Binding IsCommitButtonEnabled}"/>
         </Grid>
       </Border>
     </Grid>

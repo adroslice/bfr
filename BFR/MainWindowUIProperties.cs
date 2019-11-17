@@ -4,6 +4,7 @@ using Avalonia.Controls;
 
 using BFR.DataModels;
 using BFR.Operations;
+using System.Collections.Generic;
 
 namespace BFR
 {
@@ -23,6 +24,14 @@ namespace BFR
         {
             OperationType.Make<Overwrite>()
         };
+
+        public readonly AvaloniaProperty<bool> isCommitButtonEnabled =
+            AvaloniaProperty.Register<MainWindow, bool>("IsCommitButtonEnabled", defaultValue: false);
+        public bool IsCommitButtonEnabled { get => GetValue(isCommitButtonEnabled); set => SetValue(isCommitButtonEnabled, value); }
+        public readonly AvaloniaProperty<int> undoCount =
+            AvaloniaProperty.Register<MainWindow, int>("UndoCount", defaultValue: 0);
+        public int UndoCount { get => GetValue(undoCount); set => SetValue(undoCount, value); }
+        private readonly Stack<List<FileModel>> UndoStack = new Stack<List<FileModel>>();
 
         // Filters
         public string FilterExtension { get; set; } = "";

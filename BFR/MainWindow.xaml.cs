@@ -32,7 +32,7 @@ namespace BFR
             // Filter all files in the directory for those satisfying the given filters
             Files.ReplaceAll(AllFiles.Where(x =>
                 (FilterExtension == "" || x.Extension == FilterExtension)
-                && (FilterFullName ? x.FullName : x.Name).RegexContains(FilterRegex ? FilterPattern : Regex.Escape(FilterPattern))));
+                && (FilterFullName ? x.OldFullName : x.OldName).RegexContains(FilterRegex ? FilterPattern : Regex.Escape(FilterPattern))));
 
             Preview();
         }
@@ -51,15 +51,23 @@ namespace BFR
             foreach (var operation in Operations)
                 operation.ApplyTo(Files);
 
+            // Validate that there are any changes, and that the new file names are all unique.
+            IsCommitButtonEnabled = 
+                Files.Any(x => x.Path != x.OldPath)                    // Check for changes
+                && Files.GroupBy(x => x.Path).All(g => g.Count() == 1) // Check for duplicates
+                && !Files.Any(x => x.FullName == "");                  // Check for invalid file names; TODO: Further validation
+
             // Refresh the file list to guarantee that changes are displayed. TODO: Find a better way to do this.
             Files.ReplaceAll(new List<FileModel>(Files));
         }
 
         public void AddOperation()
         {
-            Operations.Insert(
-                SelectedOperation >= 0 ? SelectedOperation + 1 : Operations.Count,
-                OperationTypes[SelectedOperationType].Create());
+            if (Operations.Count >= 1)
+                Operations.Insert(
+                    SelectedOperation >= 0 ? SelectedOperation + 1 : Operations.Count,
+                    OperationTypes[SelectedOperationType].Create());
+            else Operations.Add(OperationTypes[SelectedOperationType].Create());
             Preview();
         }
 
@@ -79,6 +87,27 @@ namespace BFR
                 else if (e.Direction == SpinDirection.Decrease && SelectedOperation < Operations.Count - 1)
                     Operations.Move(SelectedOperation, SelectedOperation + 1);
             Preview();
+        }
+
+        public void Commit()
+        {
+            foreach (var file in Files)
+                if (file.OldPath != file.Path)
+                    File.Move(file.OldPath, file.Path);
+
+            UndoStack.Push(new List<FileModel>(Files));
+            UndoCount = UndoStack.Count;
+
+            OpenDirectory(WorkingDirectory);
+        }
+
+        public void Undo()
+        {
+            foreach (var file in UndoStack.Pop())
+                File.Move(file.Path, file.OldPath);
+
+            UndoCount = UndoStack.Count;
+            OpenDirectory(WorkingDirectory);
         }
 
         public MainWindow() => InitializeComponent();
