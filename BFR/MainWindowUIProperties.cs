@@ -24,7 +24,8 @@ namespace BFR
         public OperationType[] OperationTypes { get; } = new[]
         {
             OperationType.Make<Overwrite>(),
-            OperationType.Make<Replace>()
+            OperationType.Make<Replace>(),
+            OperationType.Make<Remove>(),
         };
 
         public readonly AvaloniaProperty<bool> isCommitButtonEnabled =
