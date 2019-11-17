@@ -16,6 +16,13 @@ namespace BFR
         public AvaloniaList<FileModel> AllFiles { get; } = new AvaloniaList<FileModel>();
         public AvaloniaList<FileModel> Files { get; } = new AvaloniaList<FileModel>();
         public AvaloniaList<Operation> Operations { get; } = new AvaloniaList<Operation>();
+        public int SelectedOperation { get; set; }
+        
+        public int SelectedOperationType { get; set; } = 0;
+        public OperationType[] OperationTypes { get; } = new[]
+        {
+            OperationType.Make<Overwrite>()
+        };
 
         // Filters
         public string FilterExtension { get; set; } = "";

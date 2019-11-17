@@ -1,6 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
+using System.Collections.Generic;
+
 using Avalonia;
 
 using BFR.DataModels;
@@ -24,8 +25,9 @@ namespace BFR.Operations
             var backup = files.Select(file => file.Path).ToList();
             try
             {
-                ApplyToInternal(files); // Try to apply operation
-                Error = "";             // If successul, remove any previous error
+                if(IsEnabled)
+                    ApplyToInternal(files); // Try to apply operation
+                Error = "";                 // If successul, remove any previous error
             }  
             catch (OperationException e) { Error = e.Message; } // If expected, show user a concise and descriptive message
             catch (Exception e) { Error = $"Unexpected {e}"; }  // If not, hint with the exception thrown that this is unexpected behaviour
