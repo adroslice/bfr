@@ -11,9 +11,9 @@ namespace BFR
 {
     public partial class MainWindow : Window
     {
-        private readonly AvaloniaProperty<string> workingDirectoryProperty =
+        public static readonly AvaloniaProperty<string> WorkingDirectoryProperty =
             AvaloniaProperty.Register<MainWindow, string>(nameof(WorkingDirectory));
-        public string WorkingDirectory { get => GetValue(workingDirectoryProperty); set => SetValue(workingDirectoryProperty, value); }
+        public string WorkingDirectory { get => GetValue(WorkingDirectoryProperty); set => SetValue(WorkingDirectoryProperty, value); }
 
         public AvaloniaList<FileModel> AllFiles { get; } = new AvaloniaList<FileModel>();
         public AvaloniaList<FileModel> Files { get; } = new AvaloniaList<FileModel>();
@@ -28,12 +28,12 @@ namespace BFR
             OperationType.Make<Remove>(),
         };
 
-        public readonly AvaloniaProperty<bool> isCommitButtonEnabled =
+        public static readonly AvaloniaProperty<bool> IsCommitButtonEnabledProperty =
             AvaloniaProperty.Register<MainWindow, bool>("IsCommitButtonEnabled", defaultValue: false);
-        public bool IsCommitButtonEnabled { get => GetValue(isCommitButtonEnabled); set => SetValue(isCommitButtonEnabled, value); }
-        public readonly AvaloniaProperty<int> undoCount =
+        public bool IsCommitButtonEnabled { get => GetValue(IsCommitButtonEnabledProperty); set => SetValue(IsCommitButtonEnabledProperty, value); }
+        public static readonly AvaloniaProperty<int> UndoCountProperty =
             AvaloniaProperty.Register<MainWindow, int>("UndoCount", defaultValue: 0);
-        public int UndoCount { get => GetValue(undoCount); set => SetValue(undoCount, value); }
+        public int UndoCount { get => GetValue(UndoCountProperty); set => SetValue(UndoCountProperty, value); }
         private readonly Stack<List<FileModel>> UndoStack = new Stack<List<FileModel>>();
 
         // Filters

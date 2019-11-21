@@ -16,6 +16,8 @@ namespace BFR
 {
     public partial class MainWindow : Window
     {
+        public readonly AvaloniaProperty[] HandledProperties = new AvaloniaProperty[] { TextBox.TextProperty, ComboBox.SelectedItemProperty, NumericUpDown.ValueProperty, CheckBox.IsCheckedProperty };
+
         public async Task OpenDirectoryButtonClick() => OpenDirectory(await new OpenFolderDialog() { Directory = WorkingDirectory }.ShowAsync(this));
         public void OpenDirectory(string directory)
         {
@@ -24,7 +26,11 @@ namespace BFR
             Filter();
         }
 
-        public void FilterChanged(object sender, AvaloniaPropertyChangedEventArgs e) => Filter(); // Bind to PropertyChanged
+        public void FilterChanged(object sender, AvaloniaPropertyChangedEventArgs e)
+        {
+            if(HandledProperties.Contains(e.Property))
+                Filter(); // Bind to PropertyChanged
+        }
         public void Filter()
         {
             // Filter all files in the directory for those satisfying the given filters
@@ -35,7 +41,11 @@ namespace BFR
             Preview();
         }
 
-        public void PreviewChanged(object sender, AvaloniaPropertyChangedEventArgs e) => Preview(); // Bind to PropertyChanged
+        public void PreviewChanged(object sender, AvaloniaPropertyChangedEventArgs e)
+        {
+            if (HandledProperties.Contains(e.Property))
+                Preview(); // Bind to PropertyChanged
+        }
         public void Preview()
         {
             // Reset all files to how they currently exist

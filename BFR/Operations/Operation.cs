@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Linq;
 using System.Collections.Generic;
+using System.Xml.Serialization;
 
 using Avalonia;
 
@@ -11,8 +12,10 @@ namespace BFR.Operations
     public abstract class Operation : AvaloniaObject
     {
         // Needs to be avalonia property to update UI with any potential error.
-        private readonly AvaloniaProperty<string> errorProperty = AvaloniaProperty.Register<MainWindow, string>(nameof(Error), defaultValue: "");
-        public string Error { get => GetValue(errorProperty); set => SetValue(errorProperty, value); }
+        [XmlIgnore]
+        public static readonly AvaloniaProperty<string> ErrorProperty = AvaloniaProperty.Register<MainWindow, string>(nameof(Error), defaultValue: "");
+        [XmlIgnore]
+        public string Error { get => GetValue(ErrorProperty); set => SetValue(ErrorProperty, value); }
         public bool IsEnabled { get; set; } = true;
         public abstract string Name { get; }
         public abstract string Description { get; }
