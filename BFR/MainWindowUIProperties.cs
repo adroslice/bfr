@@ -1,8 +1,8 @@
 ﻿using System.Collections.Generic;
 
 using Avalonia;
-using Avalonia.Collections;
 using Avalonia.Controls;
+using Avalonia.Collections;
 
 using BFR.DataModels;
 using BFR.Operations;
@@ -26,6 +26,7 @@ namespace BFR
             OperationType.Make<Overwrite>(),
             OperationType.Make<Replace>(),
             OperationType.Make<Remove>(),
+            OperationType.Make<Number>(),
         };
 
         public static readonly AvaloniaProperty<bool> IsCommitButtonEnabledProperty =
