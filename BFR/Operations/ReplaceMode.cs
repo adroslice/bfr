@@ -3,7 +3,6 @@ using System.Linq;
 using System.Collections.Generic;
 
 using BFR.Helpers;
-using BFR.Operations.Attributes;
 
 namespace BFR.Operations
 {
@@ -23,22 +22,22 @@ namespace BFR.Operations
         protected static ReplaceOperationMode[] All() => ((IEnumerable<ReplaceMode>)Enum.GetValues(typeof(ReplaceMode))).Select(x =>
             new ReplaceOperationMode(
                 x,
-                x.GetAttribute<DisplayNameAttribute>().DisplayName,
-                x.GetAttribute<DescriptionAttribute>().Description
+                x.GetAttribute<OperationModeAttribute>().DisplayName,
+                x.GetAttribute<OperationModeAttribute>().Description
             )).ToArray();
     }
 
     public enum ReplaceMode
     {
-        [DisplayName(nameof(Pattern)), Description("Replaces the specified pattern.")]
+        [OperationMode(nameof(Pattern), "Replaces the specified pattern.")]
         Pattern,
-        [DisplayName(nameof(Characters)), Description("Replaces each of the specified characters.")]
+        [OperationMode(nameof(Characters), "Replaces each of the specified characters.")]
         Characters,
-        [DisplayName("From N to N"), Description("Replaces everything in the specified range (zero-based indeces).")]
+        [OperationMode("From N to N", "Replaces everything in the specified range (zero-based indeces).")]
         FromNToN,
-        [DisplayName("First N"), Description("Replaces the first N characters.")]
+        [OperationMode("First N", "Replaces the first N characters.")]
         FirstN,
-        [DisplayName("Last N"), Description("Replaces the last N characters.")]
+        [OperationMode("Last N", "Replaces the last N characters.")]
         LastN,
     }
 }
