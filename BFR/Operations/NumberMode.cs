@@ -8,8 +8,8 @@ namespace BFR.Operations
 {
     public class NumberOperationMode : OperationMode<NumberMode>
     {
-        public bool IsPrefix => Index == NumberMode.Prefix;
-        public bool IsSuffix => Index == NumberMode.Suffix;
+        public bool IsPrepend => Index == NumberMode.Prepend;
+        public bool IsAppend => Index == NumberMode.Append;
         public bool IsInsert => Index == NumberMode.Insert;
         public bool IsReplace => Index == NumberMode.Replace;
 
@@ -28,10 +28,10 @@ namespace BFR.Operations
 
     public enum NumberMode
     {
-        [OperationMode(nameof(Prefix), "Inserts the numbering before the file name.")]
-        Prefix,
-        [OperationMode(nameof(Suffix), "Inserts the numbering after the file name.")]
-        Suffix,
+        [OperationMode(nameof(Prepend), "Inserts the numbering before the file name.")]
+        Prepend,
+        [OperationMode(nameof(Append), "Inserts the numbering after the file name.")]
+        Append,
         [OperationMode(nameof(Insert), "Inserts the numbering at the specified index.")]
         Insert,
         [OperationMode(nameof(Replace), "Replaces the given pattern with the numbering.")]

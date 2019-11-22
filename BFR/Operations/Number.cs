@@ -14,7 +14,7 @@ namespace BFR.Operations
         public override string Description => "Numbers all file names according to how they are sorted.";
 
         public static readonly AvaloniaProperty<NumberMode> ModeProperty = 
-            AvaloniaProperty.Register<MainWindow, NumberMode>(nameof(Mode), NumberMode.Prefix);
+            AvaloniaProperty.Register<MainWindow, NumberMode>(nameof(Mode), NumberMode.Prepend);
         public NumberMode Mode { get => GetValue(ModeProperty); set => SetValue(ModeProperty, value); }
 
         [XmlIgnore]
@@ -43,8 +43,8 @@ namespace BFR.Operations
 
                 newName = Mode switch
                 {
-                    NumberMode.Prefix => $"{text}{newName}",
-                    NumberMode.Suffix => $"{newName}{text}",
+                    NumberMode.Prepend => $"{text}{newName}",
+                    NumberMode.Append => $"{newName}{text}",
                     NumberMode.Insert => newName.Insert(InsertPosition, text),
                     NumberMode.Replace => newName.Replace(Pattern, text, UseRegex, false),
                     _ => newName
