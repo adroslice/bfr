@@ -260,5 +260,25 @@
         </Grid>
       </Expander>
     </DataTemplate>
+    <DataTemplate DataType="{x:Type ops:Add}">
+      <Expander Classes="OperationExpander">
+        <Grid ColumnDefinitions="auto,*" RowDefinitions="auto,auto,auto,auto">
+          <TextBlock Grid.Row="0" Text="Mode:"/>
+          <ComboBox Grid.Row="0" Items="{Binding Modes}" Name="ModeSelector" SelectedIndex="{Binding Mode}" PropertyChanged="PreviewChanged">
+            <ComboBox.ItemTemplate>
+              <DataTemplate>
+                <TextBlock Text="{Binding Name}"/>
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+          <TextBlock Grid.Row="1" Text="Position:" IsVisible="{Binding #ModeSelector.SelectedItem.IsInsert}"/>
+          <NumericUpDown Grid.Row="1" Value="{Binding InsertPosition}" IsVisible="{Binding #ModeSelector.SelectedItem.IsInsert}" PropertyChanged="PreviewChanged"/>
+          <TextBlock Grid.Row="2" Text="Text:"/>
+          <TextBox Grid.Row="2" Text="{Binding Text}" PropertyChanged="PreviewChanged"/>
+          <TextBlock Grid.Row="3" Text="Full Name:"/>
+          <CheckBox Grid.Row="3" IsChecked="{Binding FullName}" PropertyChanged="PreviewChanged"/>
+        </Grid>
+      </Expander>
+    </DataTemplate>
   </Window.DataTemplates>
 </Window>
