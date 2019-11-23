@@ -24,6 +24,6 @@ Everyone is welcome to contribute!
 - [Improved Add-/Remove-Buttons](../issues/6)
 - Anything good that gets [requested](../issues)!
 
-## [Releases]((../-/releases)
+## [Releases](../-/releases)
 ## Screenshot
 ![](https://i.imgur.com/qHRTmJH.png)
