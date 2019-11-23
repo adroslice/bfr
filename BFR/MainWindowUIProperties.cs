@@ -28,6 +28,7 @@ namespace BFR
             OperationType.Make<Remove>(),
             OperationType.Make<Number>(),
             OperationType.Make<Add>(),
+            OperationType.Make<Sort>(),
         };
 
         public static readonly AvaloniaProperty<bool> IsCommitButtonEnabledProperty =
