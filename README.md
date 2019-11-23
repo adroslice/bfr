@@ -1,5 +1,5 @@
 # BFR - A Modular Bulk File Renaming Utility
-Inspired by [this project](git.lastassault.de/speatzle/BulkFileRenamer) by _spaetzle.
+Inspired by [this project](git.lastassault.de/speatzle/BulkFileRenamer) by _speatzle.
 
 ## Features
 - A mordern scalable UI (Avalonia)
@@ -7,12 +7,14 @@ Inspired by [this project](git.lastassault.de/speatzle/BulkFileRenamer) by _spae
 - Regex support
 
 ### Operations
-- Add
-- Remove
-- Replace
-- Overwrite
-- Number
-- Sort
+- Add, Remove, Replace, Overwrite, Number, Sort
+
+### Upcoming Features
+- [Case Conversion](https://git.lastassault.de/adroslice/bfr/issues/1)
+- [Save-/Loadable Profiles](https://git.lastassault.de/adroslice/bfr/issues/3)
+- Operations based on file Metadata
+- Support for subdirectories
+- Anything good that gets [requested](https://git.lastassault.de/adroslice/bfr/issues)!
 
 ## [Releases](https://git.lastassault.de/adroslice/bfr/-/releases)
 ## Screenshot
