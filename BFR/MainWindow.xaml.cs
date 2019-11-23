@@ -17,6 +17,7 @@ namespace BFR
     public partial class MainWindow : Window
     {
         public readonly AvaloniaProperty[] HandledProperties = new AvaloniaProperty[] { TextBox.TextProperty, ComboBox.SelectedItemProperty, NumericUpDown.ValueProperty, CheckBox.IsCheckedProperty };
+        private bool HandleEvents = false;
 
         public async Task OpenDirectoryButtonClick() => OpenDirectory(await new OpenFolderDialog() { Directory = WorkingDirectory }.ShowAsync(this));
         public void OpenDirectory(string directory)
@@ -28,7 +29,7 @@ namespace BFR
 
         public void FilterChanged(object sender, AvaloniaPropertyChangedEventArgs e)
         {
-            if(HandledProperties.Contains(e.Property))
+            if(HandledProperties.Contains(e.Property) && HandleEvents)
                 Filter(); // Bind to PropertyChanged
         }
         public void Filter()
@@ -43,7 +44,7 @@ namespace BFR
 
         public void PreviewChanged(object sender, AvaloniaPropertyChangedEventArgs e)
         {
-            if (HandledProperties.Contains(e.Property))
+            if (HandledProperties.Contains(e.Property) && HandleEvents)
                 Preview(); // Bind to PropertyChanged
         }
         public void Preview()
@@ -69,11 +70,13 @@ namespace BFR
 
         public void AddOperation()
         {
+            HandleEvents = false;
             if (Operations.Count >= 1)
                 Operations.Insert(
                     SelectedOperation >= 0 ? SelectedOperation + 1 : Operations.Count,
                     OperationTypes[SelectedOperationType].Create());
             else Operations.Add(OperationTypes[SelectedOperationType].Create());
+            HandleEvents = true;
             Preview();
         }
 
@@ -87,11 +90,13 @@ namespace BFR
 
         public void MoveOperation(object sender, SpinEventArgs e)
         {
+            HandleEvents = false;
             if (Operations.Count > 1)
                 if (e.Direction == SpinDirection.Increase && SelectedOperation > 0)
                     Operations.Move(SelectedOperation, SelectedOperation - 1);
                 else if (e.Direction == SpinDirection.Decrease && SelectedOperation < Operations.Count - 1)
                     Operations.Move(SelectedOperation, SelectedOperation + 1);
+            HandleEvents = true;
             Preview();
         }
 
@@ -122,6 +127,7 @@ namespace BFR
             AvaloniaXamlLoader.Load(this);
             DataContext = this;
             OpenDirectory(Environment.OSVersion.Platform == PlatformID.Win32NT ? @"C:\Users" : @"\home");
+            HandleEvents = true;
         }
     }
 }

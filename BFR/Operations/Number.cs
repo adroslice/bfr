@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using System.Xml.Serialization;
 using System.Collections.Generic;
 
@@ -6,7 +7,6 @@ using Avalonia;
 
 using BFR.Helpers;
 using BFR.DataModels;
-using System;
 
 namespace BFR.Operations
 {
