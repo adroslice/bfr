@@ -1,5 +1,5 @@
 # BFR - A Modular Bulk File Renaming Utility
-Inspired by [this project](https://git.lastassault.de/speatzle/BulkFileRenamer) by _speatzle.
+Inspired by [this project](https://git.lastassault.de/speatzle/BulkFileRenamer) by speatzle_.
 
 Everyone is welcome to contribute!
 
