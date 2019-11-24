@@ -20,7 +20,6 @@ Everyone is welcome to contribute!
 - [Operations based on file Metadata](../issues//4)
 - [Optional Subdirectory Scanning](../issues/5)
 - [Option to disable automatic previewing](../issues/7)
-- [Tooltips for added clarity on every UI input](../issues/9)
 - [Improved Add-/Remove-Buttons](../issues/6)
 - Anything good that gets [requested](../issues)!
 
