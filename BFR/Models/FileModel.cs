@@ -27,8 +27,8 @@
             get => $"{Directory}{FullName}";
             set
             {
-                FullName = value.Substring(value.LastIndexOf('\\') + 1);
-                Directory = value.Substring(0, value.LastIndexOf('\\') + 1);
+                FullName = value.Substring(value.LastIndexOf('/') + 1);
+                Directory = value.Substring(0, value.LastIndexOf('/') + 1);
             }
         }
 
