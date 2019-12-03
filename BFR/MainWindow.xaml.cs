@@ -15,6 +15,7 @@ using Avalonia.LogicalTree;
 using BFR.Helpers;
 using BFR.DataModels;
 using BFR.Operations;
+using Avalonia.Markup.Xaml.Styling;
 
 namespace BFR
 {
@@ -95,21 +96,39 @@ namespace BFR
             Preview();
         }
 
-        public void StartMoveOperation(object sender, PointerPressedEventArgs e) =>
+        private void ClearDropStyling()
+        {
+            foreach (ListBoxItem item in OperationsListBox.GetLogicalChildren())
+                item.Classes.RemoveAll(new[] { "BlackTop", "BlackBottom" });
+        }
+
+        public void StartMoveOperation(object sender, PointerPressedEventArgs e) => 
             DragItem = OperationsListBox.GetLogicalChildren().Cast<ListBoxItem>().Single(x => x.IsPointerOver);
+
+        public void MoveOperation(object sender, PointerEventArgs e)
+        {
+            if (DragItem == null) return;
+
+            var hoveredItem = (ListBoxItem)OperationsListBox.GetLogicalChildren().FirstOrDefault(x => this.GetVisualsAt(e.GetPosition(this)).Contains(((IVisual)x).GetVisualChildren().First()));
+            var dragItemIndex = OperationsListBox.GetLogicalChildren().ToList().IndexOf(DragItem);
+            var hoveredItemIndex = OperationsListBox.GetLogicalChildren().ToList().IndexOf(hoveredItem);
+
+            ClearDropStyling();
+            if (hoveredItem != DragItem) hoveredItem?.Classes.Add(dragItemIndex > hoveredItemIndex ? "BlackTop" : "BlackBottom");
+        }
 
         public void EndMoveOperation(object sender, PointerReleasedEventArgs e)
         {
             var hoveredItem = (ListBoxItem)OperationsListBox.GetLogicalChildren().FirstOrDefault(x => this.GetVisualsAt(e.GetPosition(this)).Contains(((IVisual)x).GetVisualChildren().First()));
-            if (DragItem == null ||
-                hoveredItem == null ||
-                DragItem == hoveredItem)
-                return;
-            Operations.Move(
-                OperationsListBox.GetLogicalChildren().ToList().IndexOf(DragItem),
-                OperationsListBox.GetLogicalChildren().ToList().IndexOf(hoveredItem));
+            if (DragItem != null && hoveredItem != null && DragItem != hoveredItem)
+            {
+                Operations.Move(
+                    OperationsListBox.GetLogicalChildren().ToList().IndexOf(DragItem),
+                    OperationsListBox.GetLogicalChildren().ToList().IndexOf(hoveredItem));
+                Preview();
+            }
+            ClearDropStyling();
             DragItem = null;
-            Preview();
         }
 
         public void Commit()
@@ -141,6 +160,12 @@ namespace BFR
             OpenDirectory(Environment.OSVersion.Platform == PlatformID.Win32NT ? @"C:/Users/" : @"/home/");
             HandleEvents = true;
             OperationsListBox = this.Find<ListBox>("OperationsListBox");
+
+            /*var dark = new StyleInclude(new Uri("resm:Styles?assembly=ControlCatalog"))
+            {
+                Source = new Uri("resm:Avalonia.Themes.Default.Accents.BaseDark.xaml?assembly=Avalonia.Themes.Default")
+            };
+            Styles[0] = dark;/**/
         }
     }
 }
