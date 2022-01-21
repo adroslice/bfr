@@ -23,6 +23,6 @@ Everyone is welcome to contribute!
 - [Improved Add-/Remove-Buttons](../issues/6)
 - Anything good that gets [requested](../issues)!
 
-## [Releases](../-/releases)
+## [Releases](https://git.lastassault.de/adroslice/bfr/-/releases)
 ## Screenshot
 ![](https://i.imgur.com/qHRTmJH.png)
