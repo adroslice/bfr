@@ -14,14 +14,12 @@ Everyone is welcome to contribute!
 ### Operations
 - Add, Remove, Replace, Overwrite, Number, Sort
 
-### Upcoming Features
-- [Case Conversion](../issues/1)
-- [Save-/Loadable Profiles](../issues/3)
-- [Operations based on file Metadata](../issues//4)
-- [Optional Subdirectory Scanning](../issues/5)
-- [Option to disable automatic previewing](../issues/7)
-- [Improved Add-/Remove-Buttons](../issues/6)
-- Anything good that gets [requested](../issues)!
+### Planned Features
+- [Case Conversion](#1)
+- [Save-/Loadable Profiles](#3)
+- [Operations based on file Metadata](#4)
+- [Optional Subdirectory Scanning](#5)
+- Anything good that gets [requested](https://git.lastassault.de/adroslice/bfr/-/issues)!
 
 ## [Releases](https://git.lastassault.de/adroslice/bfr/-/releases)
 ## Screenshot
