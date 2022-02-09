@@ -1,8 +1,0 @@
-image: ilyasemenov/gitlab-ci-git-push
-
-stages:
-  - deploy
-
-deploy to production:
-  stage: deploy
-  script: git-push git@github.com:adroslice/bfr.git
